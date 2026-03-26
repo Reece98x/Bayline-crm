@@ -1,0 +1,22 @@
+[build]
+  base = "client"
+  command = "npm install && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# Proxy all /api/* requests to your backend (Railway/Render)
+# Set RAILWAY_URL in Netlify environment variables (no trailing slash)
+# e.g. https://bayline-crm-production.up.railway.app
+[[redirects]]
+  from = "/api/*"
+  to = ":RAILWAY_URL/api/:splat"
+  status = 200
+  force = true
+
+# SPA fallback - send all routes to index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
